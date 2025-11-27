@@ -1,5 +1,5 @@
 import { FhevmRelayerSDKType, FhevmWindowType } from "./fhevmTypes";
-import { SDK_CDN_URL } from "./constants";
+import { SDK_CDN_URL, SDK_LOCAL_URL } from "./constants";
 
 type TraceType = (message?: unknown, ...optionalParams: unknown[]) => void;
 
@@ -69,12 +69,36 @@ export class RelayerSDKLoader {
       };
 
       script.onerror = () => {
-        console.log("[RelayerSDKLoader] script onerror... ");
-        reject(
-          new Error(
-            `RelayerSDKLoader: Failed to load Relayer SDK from ${SDK_CDN_URL}`
-          )
-        );
+        console.log("[RelayerSDKLoader] CDN load failed, trying local fallback...");
+
+        const localScript = document.createElement("script");
+        localScript.src = SDK_LOCAL_URL;
+        localScript.type = "text/javascript";
+        localScript.async = true;
+
+        localScript.onload = () => {
+          if (!isFhevmWindowType(window, this._trace)) {
+            console.log("[RelayerSDKLoader] local script onload FAILED...");
+            reject(
+              new Error(
+                `RelayerSDKLoader: Relayer SDK script has been successfully loaded from ${SDK_LOCAL_URL}, however, the window.relayerSDK object is invalid.`
+              )
+            );
+            return;
+          }
+          resolve();
+        };
+
+        localScript.onerror = () => {
+          console.log("[RelayerSDKLoader] local script onerror...");
+          reject(
+            new Error(
+              `RelayerSDKLoader: Failed to load Relayer SDK from both CDN (${SDK_CDN_URL}) and local (${SDK_LOCAL_URL}).`
+            )
+          );
+        };
+
+        document.head.appendChild(localScript);
       };
 
       console.log("[RelayerSDKLoader] add script to DOM...");

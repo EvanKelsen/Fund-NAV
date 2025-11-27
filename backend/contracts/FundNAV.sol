@@ -2,12 +2,12 @@
 pragma solidity ^0.8.24;
 
 import {FHE, euint32, externalEuint32, ebool} from "@fhevm/solidity/lib/FHE.sol";
-import {SepoliaConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
+import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
 /// @title Fund NAV - Private Fund Net Asset Value and Redemption Verification System
 /// @notice A FHEVM-based system for encrypted share submission, NAV calculation, and redemption verification
 /// @dev All operations are performed on encrypted data to maintain privacy
-contract FundNAV is SepoliaConfig {
+contract FundNAV is ZamaEthereumConfig {
     // Fund manager address
     address public fundManager;
     

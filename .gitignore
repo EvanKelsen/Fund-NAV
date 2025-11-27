@@ -41,9 +41,6 @@ pnpm-debug.log*
 next-env.d.ts
 
 # Backend specific
-backend/artifacts/
-backend/cache/
-backend/deployments/
 backend/fhevmTemp/
 backend/typechain-types/
 
