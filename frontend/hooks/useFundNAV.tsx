@@ -562,7 +562,7 @@ export const useFundNAV = (parameters: {
             return;
           }
 
-          const clear = { handle: thisHandle, clear: res[thisHandle] };
+          const clear = { handle: thisHandle, clear: res[thisHandle as `0x${string}`] };
           setClear(clear);
           clearRef.current = clear;
           setMessage(`${name} decrypted: ${clear.clear}`);
